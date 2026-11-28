@@ -45,5 +45,7 @@ compinit
 
 # Android/RN builds: AGP 8.12 chokes on JDK 24+ (prefab stderr warning read as error).
 # Match CI (.github/workflows/build-deploy.yml uses Temurin 21).
-export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
+if /usr/libexec/java_home &>/dev/null; then
+  export JAVA_HOME=$(/usr/libexec/java_home)
+fi
 export PATH="$JAVA_HOME/bin:$PATH"
