@@ -6,24 +6,8 @@ vim.pack.add({
     "https://github.com/neovim/nvim-lspconfig",
     "https://github.com/mason-org/mason.nvim",
     "https://github.com/tpope/vim-fugitive",
+    "https://github.com/ibhagwan/fzf-lua",
 })
-
--- mini files ----
-local MiniFiles = require("mini.files")
-MiniFiles.setup({
-    mappings = {
-        go_in = "<CR>",
-        go_in_plus = "L",
-        go_out = "_",
-        go_out_plus = "H",
-    },
-})
-
-vim.keymap.set("n", "-", "<cmd>lua MiniFiles.open()<CR>", { desc = "Toggle mini file explorer" })
-vim.keymap.set("n", "<leader>-", function()
-    MiniFiles.open(vim.api.nvim_buf_get_name(0), false)
-    MiniFiles.reveal_cwd()
-end, { desc = "Toggle into currently opened file" })
 
 ---- mini notify ----
 require("mini.notify").setup({
@@ -52,19 +36,18 @@ require("mini.surround").setup()
 -- | `sn` | Update n_lines |
 -- | `l` / `n` | as suffix for prev/next |
 
---- mini picker ---
-local MiniPick = require("mini.pick")
-local MiniExtra = require("mini.extra")
-MiniPick.setup()
-MiniExtra.setup()
+--- fzf-lua ---
+local FzfLua = require("fzf-lua")
+FzfLua.setup({})
 
 -- keymaps
-vim.keymap.set("n", "<leader><leader>", function() MiniPick.builtin.files() end, { desc = "Mini File Picker" })
-vim.keymap.set("n", "<leader>ps", function() MiniPick.builtin.grep({ pattern = vim.fn.expand("<cword>") }) end, { desc = "Grep word/Search word" })
-vim.keymap.set("n", "<leader>vh", function() MiniPick.builtin.help() end, { desc = "Mini Help" })
-
-vim.keymap.set("n", "<leader>xx", function() MiniExtra.pickers.diagnostic() end, { desc = "Mini Picker Diagnostics" })
-vim.keymap.set("n", "<leader>pk", function() MiniExtra.pickers.keymaps() end, { desc = 'Search keymaps' })
+vim.keymap.set("n", "<leader>pf", FzfLua.files, { desc = "Fzf find files" })
+vim.keymap.set("n", "<leader>pg", FzfLua.live_grep, { desc = "Fzf live grep (search words)" })
+vim.keymap.set("n", "<leader>ps", FzfLua.grep_cword, { desc = "Fzf grep word under cursor" })
+vim.keymap.set("v", "<leader>ps", FzfLua.grep_visual, { desc = "Fzf grep visual selection" })
+vim.keymap.set("n", "<leader>vh", FzfLua.helptags, { desc = "Fzf help" })
+vim.keymap.set("n", "<leader>xx", FzfLua.diagnostics_workspace, { desc = "Fzf diagnostics" })
+vim.keymap.set("n", "<leader>pk", FzfLua.keymaps, { desc = "Fzf search keymaps" })
 
 --- mini completions --- 
 require("mini.completion").setup({
